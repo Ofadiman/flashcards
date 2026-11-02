@@ -9,7 +9,7 @@
     "eslint:fix": "eslint --fix",
     "prettier:check": "prettier . --check",
     "prettier:fix": "prettier . --write",
-    "start:dev": "next dev",
+    "start:dev": "portless run --name flash-cards next dev",
     "start:prod": "next start",
     "typescript:check": "next typegen && tsc --noEmit"
   },
@@ -25,6 +25,7 @@
     "@types/react-dom": "^19.3.0",
     "eslint": "^10.14.0",
     "eslint-config-next": "^16.4.4",
+    "portless": "^0.15.13",
     "prettier": "^3.9.10",
     "tailwindcss": "^4.3.3",
     "typescript": "^6.0.3"
