@@ -5,11 +5,11 @@
   "type": "module",
   "scripts": {
     "build": "next build",
-    "dev": "next dev",
     "lint": "eslint",
     "prettier:check": "prettier . --check",
     "prettier:fix": "prettier . --write",
-    "start": "next start",
+    "start:dev": "next dev",
+    "start:prod": "next start",
     "typescript:check": "next typegen && tsc --noEmit"
   },
   "dependencies": {
