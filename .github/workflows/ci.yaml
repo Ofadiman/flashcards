@@ -7,6 +7,16 @@ permissions:
   contents: read
 
 jobs:
+  actionlint:
+    runs-on: ubuntu-26.04
+    steps:
+      - uses: actions/checkout@v7.0.1
+      - uses: jdx/mise-action@v5.2.6
+        with:
+          version: 2026.10.25
+      - name: Run actionlint check
+        run: actionlint
+
   build:
     runs-on: ubuntu-26.04
     steps:
