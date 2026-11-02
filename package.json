@@ -4,13 +4,13 @@
   "private": true,
   "type": "module",
   "scripts": {
-    "dev": "next dev",
     "build": "next build",
-    "start": "next start",
+    "dev": "next dev",
     "lint": "eslint",
     "prettier:check": "prettier . --check",
     "prettier:fix": "prettier . --write",
-    "typecheck": "next typegen && tsc --noEmit"
+    "start": "next start",
+    "typescript:check": "next typegen && tsc --noEmit"
   },
   "dependencies": {
     "next": "^16.4.4",
