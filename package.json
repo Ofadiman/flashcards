@@ -5,7 +5,8 @@
   "type": "module",
   "scripts": {
     "build": "next build",
-    "lint": "eslint",
+    "eslint:check": "eslint",
+    "eslint:fix": "eslint --fix",
     "prettier:check": "prettier . --check",
     "prettier:fix": "prettier . --write",
     "start:dev": "next dev",
