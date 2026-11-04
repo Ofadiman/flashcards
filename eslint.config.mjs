@@ -18,6 +18,7 @@ const eslintConfig = defineConfig([
     "build/**",
     "next-env.d.ts",
   ]),
+  globalIgnores([".vercel/**"]),
 ]);
 
 export default eslintConfig;

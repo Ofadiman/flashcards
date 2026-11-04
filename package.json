@@ -5,6 +5,7 @@
   "type": "module",
   "scripts": {
     "build": "next build",
+    "build:vercel": "vercel build --prod",
     "eslint:check": "eslint",
     "eslint:fix": "eslint --fix",
     "prettier:check": "prettier . --check",
