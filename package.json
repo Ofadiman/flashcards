@@ -15,12 +15,21 @@
     "typescript:check": "next typegen && tsc --noEmit"
   },
   "dependencies": {
+    "hast-util-to-jsx-runtime": "^2.3.7",
+    "mdast-util-from-markdown": "^2.1.0",
+    "mdast-util-to-hast": "^13.2.1",
+    "mdast-util-to-string": "^4.0.0",
+    "motion": "^14.9.1",
     "next": "^16.4.4",
     "react": "^19.3.1",
-    "react-dom": "^19.3.1"
+    "react-dom": "^19.3.1",
+    "shiki": "^4.6.0",
+    "unist-util-visit": "^5.2.0"
   },
   "devDependencies": {
     "@tailwindcss/turbopack": "^4.3.3",
+    "@tailwindcss/typography": "^0.5.20",
+    "@types/mdast": "^4.0.4",
     "@types/node": "^26.6.6",
     "@types/react": "^19.3.0",
     "@types/react-dom": "^19.3.0",

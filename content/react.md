@@ -1,3 +1,5 @@
+# React
+
 ### What is the `children` prop in React, and how do you type it in TypeScript with `ReactNode` versus `ReactElement`?
 
 `children` is the prop a React component receives with whatever content you nest between its opening and closing JSX tags, so a wrapper such as a card or a panel can render content it does not need to know about. In TypeScript the broadest type is `React.ReactNode`, which accepts anything JSX can render: JSX elements, strings, numbers, booleans, `null`, `undefined`, and arrays of these. `React.ReactElement` is narrower and accepts only JSX elements, so a plain string, a number, or `null` passed as children is a type error. Neither type accepts a component itself, such as `UserList` without angle brackets; they accept what rendering produces, not the function that renders it. Use `ReactNode` for general wrappers, and use `ReactElement` only when the component really needs an element, for example to clone it or read its props.

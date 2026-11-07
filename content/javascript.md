@@ -1,3 +1,5 @@
+# JavaScript
+
 ### What is a closure in JavaScript, and why does a `for` loop with `var` and `setTimeout` log the same number every time?
 
 A closure is a function together with the variables of the scope it was created in: the function keeps access to those variables even after the outer function has returned, because it holds the variables themselves, not copies of their values. `var` is function-scoped, so a `for` loop with `var i` has a single `i` shared by all iterations; every callback passed to `setTimeout` closes over that same variable, and by the time the callbacks run, the loop has finished and `i` is `3`, so the first loop below logs `3` three times. `let` is block-scoped, and a `for` loop creates a new binding of a `let` variable for each iteration, so each callback closes over its own binding and the second loop logs `0`, `1`, and `2`. Closures are also how JavaScript keeps private state without classes: `createCounter` returns functions that read and update `count`, and no code outside them can reach that variable.
