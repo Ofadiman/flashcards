@@ -13,21 +13,28 @@ export default function TopicLayout({
   params,
 }: LayoutProps<"/[topic]">) {
   return (
-    <div className="mx-auto w-full max-w-3xl px-6 py-10">
-      <header className="mb-10">
-        <Link href="/" className="text-sm text-zinc-500 hover:underline">
-          Flash Cards
-        </Link>
-        <Suspense fallback={<div className="h-10" />}>
-          <TopicHeader params={params} />
-        </Suspense>
+    <>
+      <header className="sticky top-0 z-10 h-14 border-b border-zinc-200 bg-background/90 backdrop-blur dark:border-zinc-800">
+        <div className="mx-auto flex h-full w-full max-w-3xl items-center justify-between gap-4 px-6">
+          <Link href="/" className="text-sm font-medium hover:underline">
+            Flash Cards
+          </Link>
+          <Suspense fallback={<div className="h-9" />}>
+            <TopicNav params={params} />
+          </Suspense>
+        </div>
       </header>
-      <main>{children}</main>
-    </div>
+      <div className="mx-auto w-full max-w-3xl px-6 pt-8 pb-10">
+        <Suspense fallback={<div className="mb-8 h-9" />}>
+          <TopicTitle params={params} />
+        </Suspense>
+        <main>{children}</main>
+      </div>
+    </>
   );
 }
 
-async function TopicHeader({
+async function TopicNav({
   params,
 }: {
   params: LayoutProps<"/[topic]">["params"];
@@ -35,12 +42,19 @@ async function TopicHeader({
   const topic = getTopic((await params).topic) ?? notFound();
 
   return (
-    <div className="flex flex-wrap items-end justify-between gap-4">
-      <h1 className="text-3xl font-semibold">{topic.title}</h1>
-      <nav className="flex gap-2 text-sm">
-        <NavLink href={`/${topic.slug}/learn`}>Learn</NavLink>
-        <NavLink href={`/${topic.slug}/quiz`}>Quiz</NavLink>
-      </nav>
-    </div>
+    <nav className="flex gap-2 text-sm">
+      <NavLink href={`/${topic.slug}/learn`}>Learn</NavLink>
+      <NavLink href={`/${topic.slug}/quiz`}>Quiz</NavLink>
+    </nav>
   );
+}
+
+async function TopicTitle({
+  params,
+}: {
+  params: LayoutProps<"/[topic]">["params"];
+}) {
+  const topic = getTopic((await params).topic) ?? notFound();
+
+  return <h1 className="mb-8 text-3xl font-semibold">{topic.title}</h1>;
 }
