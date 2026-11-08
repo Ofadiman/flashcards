@@ -49,12 +49,8 @@ export function Quiz({
   const currentCard =
     currentIndex === undefined ? undefined : cards[currentIndex];
 
-  function revealAnswer() {
-    if (wasDraggedRef.current) {
-      return;
-    }
-
-    setIsAnswerVisible(true);
+  function toggleAnswer() {
+    setIsAnswerVisible((visible) => !visible);
   }
 
   function swipe(direction: SwipeDirection) {
@@ -105,23 +101,24 @@ export function Quiz({
                   swipe("right");
                 }
               }}
-              onClick={revealAnswer}
+              onClick={() => {
+                if (!wasDraggedRef.current) {
+                  toggleAnswer();
+                }
+              }}
+              onKeyDown={(event) => {
+                if (event.key === "Enter" || event.key === " ") {
+                  event.preventDefault();
+                  toggleAnswer();
+                }
+              }}
+              tabIndex={0}
               className="cursor-grab rounded-2xl border border-zinc-200 bg-background p-6 shadow-sm active:cursor-grabbing dark:border-zinc-800"
             >
               <div
                 className={`${proseClassName} prose-h2:mt-0 [&_pre]:break-words [&_pre]:whitespace-pre-wrap`}
               >
-                {currentCard.question}
-                {isAnswerVisible ? (
-                  currentCard.answer
-                ) : (
-                  <button
-                    type="button"
-                    className="mt-4 rounded-full border border-zinc-300 px-4 py-2 text-sm dark:border-zinc-700"
-                  >
-                    Show answer
-                  </button>
-                )}
+                {isAnswerVisible ? currentCard.answer : currentCard.question}
               </div>
             </motion.div>
           ) : (
