@@ -9,6 +9,7 @@ import {
 import Link from "next/link";
 import { use, useRef, useState } from "react";
 import { browser } from "react-dom";
+import { useHotkeys } from "react-hotkeys-hook";
 import type { RenderedFlashCard } from "@/lib/markdown";
 import { proseClassName } from "@/lib/prose";
 import { shuffle } from "@/lib/shuffle";
@@ -44,7 +45,6 @@ export function Quiz({
   const [exitDirection, setExitDirection] = useState<SwipeDirection>("right");
   const [step, setStep] = useState(0);
   const wasDraggedRef = useRef(false);
-  const focusNextCardRef = useRef(false);
 
   const currentIndex = queue[0];
   const currentCard =
@@ -68,6 +68,20 @@ export function Quiz({
     setIsAnswerVisible(false);
     setStep((previous) => previous + 1);
   }
+
+  const hotkeyOptions = {
+    enabled: currentCard !== undefined,
+    preventDefault: true,
+  };
+
+  useHotkeys("left", () => swipe("left"), hotkeyOptions);
+  useHotkeys("right", () => swipe("right"), hotkeyOptions);
+  useHotkeys(["enter", "space"], toggleAnswer, {
+    ...hotkeyOptions,
+    ignoreEventWhen: (event) =>
+      event.target instanceof Element &&
+      event.target.closest("a, button") !== null,
+  });
 
   return (
     <MotionConfig reducedMotion="user">
@@ -107,26 +121,6 @@ export function Quiz({
                   toggleAnswer();
                 }
               }}
-              onKeyDown={(event) => {
-                if (event.key === "Enter" || event.key === " ") {
-                  event.preventDefault();
-                  toggleAnswer();
-                } else if (
-                  event.key === "ArrowLeft" ||
-                  event.key === "ArrowRight"
-                ) {
-                  event.preventDefault();
-                  focusNextCardRef.current = true;
-                  swipe(event.key === "ArrowLeft" ? "left" : "right");
-                }
-              }}
-              ref={(element) => {
-                if (element && focusNextCardRef.current) {
-                  focusNextCardRef.current = false;
-                  element.focus();
-                }
-              }}
-              tabIndex={0}
               className="cursor-grab rounded-2xl border border-zinc-200 bg-background p-6 shadow-sm active:cursor-grabbing dark:border-zinc-800"
             >
               <div
