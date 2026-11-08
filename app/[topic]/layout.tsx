@@ -14,8 +14,8 @@ export default function TopicLayout({
 }: LayoutProps<"/[topic]">) {
   return (
     <>
-      <header className="sticky top-0 z-10 h-14 border-b border-zinc-200 bg-background/90 backdrop-blur dark:border-zinc-800">
-        <div className="mx-auto flex h-full w-full max-w-3xl items-center justify-between gap-4 px-6">
+      <header className="sticky top-3 z-10 mx-auto mt-3 w-full max-w-3xl px-3">
+        <div className="flex h-14 items-center justify-between gap-4 rounded-2xl border border-black/5 bg-white/40 px-3 shadow-lg shadow-black/5 backdrop-blur-md backdrop-saturate-150 dark:border-white/10 dark:bg-white/5 dark:shadow-black/40">
           <Link href="/" className="text-sm font-medium hover:underline">
             Flash Cards
           </Link>
