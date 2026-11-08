@@ -44,6 +44,7 @@ export function Quiz({
   const [exitDirection, setExitDirection] = useState<SwipeDirection>("right");
   const [step, setStep] = useState(0);
   const wasDraggedRef = useRef(false);
+  const focusNextCardRef = useRef(false);
 
   const currentIndex = queue[0];
   const currentCard =
@@ -110,6 +111,19 @@ export function Quiz({
                 if (event.key === "Enter" || event.key === " ") {
                   event.preventDefault();
                   toggleAnswer();
+                } else if (
+                  event.key === "ArrowLeft" ||
+                  event.key === "ArrowRight"
+                ) {
+                  event.preventDefault();
+                  focusNextCardRef.current = true;
+                  swipe(event.key === "ArrowLeft" ? "left" : "right");
+                }
+              }}
+              ref={(element) => {
+                if (element && focusNextCardRef.current) {
+                  focusNextCardRef.current = false;
+                  element.focus();
                 }
               }}
               tabIndex={0}
@@ -153,24 +167,6 @@ export function Quiz({
           )}
         </AnimatePresence>
       </div>
-      {currentCard && (
-        <div className="mt-6 flex justify-between gap-4 text-sm">
-          <button
-            type="button"
-            onClick={() => swipe("left")}
-            className="rounded-full border border-zinc-300 px-4 py-2 hover:bg-zinc-100 dark:border-zinc-700 dark:hover:bg-zinc-900"
-          >
-            <span aria-hidden="true">← </span>Later
-          </button>
-          <button
-            type="button"
-            onClick={() => swipe("right")}
-            className="rounded-full border border-zinc-300 px-4 py-2 hover:bg-zinc-100 dark:border-zinc-700 dark:hover:bg-zinc-900"
-          >
-            Got it<span aria-hidden="true"> →</span>
-          </button>
-        </div>
-      )}
     </MotionConfig>
   );
 }
