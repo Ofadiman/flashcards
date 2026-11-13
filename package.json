@@ -1,5 +1,5 @@
 {
-  "name": "flash-cards",
+  "name": "flashcards",
   "version": "0.1.0",
   "private": true,
   "type": "module",
@@ -10,7 +10,7 @@
     "eslint:fix": "eslint --fix",
     "prettier:check": "prettier . --check",
     "prettier:fix": "prettier . --write",
-    "start:dev": "portless run --name flash-cards next dev",
+    "start:dev": "portless run --name flashcards next dev",
     "start:prod": "next start",
     "typescript:check": "next typegen && tsc --noEmit"
   },
