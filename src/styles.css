@@ -3,6 +3,7 @@
 
 :root {
   color-scheme: light dark;
+  --font-roboto-mono: "Roboto Mono Variable", monospace;
   --background: #ffffff;
   --foreground: #171717;
 }

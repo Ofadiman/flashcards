@@ -24,13 +24,8 @@
     "noUnusedLocals": false,
     "noUnusedParameters": true,
     "paths": {
-      "@/*": ["./*"]
+      "@/*": ["./src/*"]
     },
-    "plugins": [
-      {
-        "name": "next"
-      }
-    ],
     "resolveJsonModule": true,
     "skipDefaultLibCheck": true,
     "skipLibCheck": true,
@@ -41,16 +36,11 @@
     "strictNullChecks": true,
     "strictPropertyInitialization": true,
     "target": "ESNext",
-    "types": ["node"],
-    "useUnknownInCatchVariables": true
+    "types": ["vite/client", "node"],
+    "useUnknownInCatchVariables": true,
+    "allowImportingTsExtensions": true,
+    "erasableSyntaxOnly": true
   },
-  "include": [
-    "next-env.d.ts",
-    "**/*.ts",
-    "**/*.tsx",
-    ".next/types/**/*.ts",
-    ".next/dev/types/**/*.ts",
-    "**/*.mts"
-  ],
-  "exclude": ["node_modules"]
+  "include": ["src", "scripts", "tests", "*.ts", "*.mjs"],
+  "exclude": ["node_modules", "dist", "playwright-report", "test-results"]
 }

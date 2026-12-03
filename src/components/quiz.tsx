@@ -1,16 +1,14 @@
-"use client";
-
 import {
   AnimatePresence,
   MotionConfig,
   motion,
   type Variants,
 } from "motion/react";
-import Link from "next/link";
-import { use, useRef, useState } from "react";
-import { browser } from "react-dom";
+import { Link } from "@tanstack/react-router";
+import { useRef, useState } from "react";
 import { useHotkeys } from "react-hotkeys-hook";
-import type { RenderedFlashCard } from "@/lib/markdown";
+import type { FlashCard } from "@/lib/topics";
+import { Answer, Question } from "./flash-card";
 import { proseClassName } from "@/lib/prose";
 import { shuffle } from "@/lib/shuffle";
 
@@ -31,13 +29,11 @@ const cardVariants: Variants = {
 
 export function Quiz({
   cards,
-  learningHref,
+  topicSlug,
 }: {
-  cards: RenderedFlashCard[];
-  learningHref: string;
+  cards: FlashCard[];
+  topicSlug: string;
 }) {
-  use(browser("Flash cards are shuffled in the browser."));
-
   const [queue, setQueue] = useState(() =>
     shuffle(cards.map((_card, index) => index)),
   );
@@ -126,7 +122,11 @@ export function Quiz({
               <div
                 className={`${proseClassName} prose-h2:mt-0 [&_pre]:break-words [&_pre]:whitespace-pre-wrap`}
               >
-                {isAnswerVisible ? currentCard.answer : currentCard.question}
+                {isAnswerVisible ? (
+                  <Answer card={currentCard} />
+                ) : (
+                  <Question card={currentCard} />
+                )}
               </div>
             </motion.div>
           ) : (
@@ -150,8 +150,8 @@ export function Quiz({
                   Start again
                 </button>
                 <Link
-                  href={learningHref}
-                  prefetch
+                  to="/$topic/learn"
+                  params={{ topic: topicSlug }}
                   className="rounded-full border border-zinc-300 px-4 py-2 hover:bg-zinc-100 dark:border-zinc-700 dark:hover:bg-zinc-900"
                 >
                   Back to learning

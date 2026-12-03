@@ -20,3 +20,72 @@ The user picks a topic and goes through its flash cards one by one, in random or
 - When the user clicks the flash card, the application shows its answer.
 - When the user swipes the flash card left, the application moves it to the end of the queue, so it comes back later.
 - When the user swipes the flash card right, the application removes it from the queue.
+
+## Development
+
+This is a React application built with Vite and TanStack Router. Install the tool versions in `mise.toml`, then run:
+
+```sh
+mise install
+pnpm install --frozen-lockfile
+pnpm start:dev
+```
+
+Open the URL printed by Portless with `/flashcards/` appended. Vite serves the app under `/flashcards/` in development and production. Routes use hash history, for example `/flashcards/#/react/learn`, so shared links and refreshes work on GitHub Pages without server rewrites.
+
+## Content
+
+Each topic is a JSON file in `content/`. Its filename must match its `slug`. The editor reads `schemas/topic.schema.json` through the file's `$schema` property. The schema defines the content structure and generates the application's TypeScript types in `src/generated/topic.d.ts`.
+
+A minimal topic looks like this:
+
+```json
+{
+  "$schema": "../schemas/topic.schema.json",
+  "slug": "example",
+  "title": "Example",
+  "cards": [
+    {
+      "question": [{ "type": "text", "value": "What does this example show?" }],
+      "answer": [
+        {
+          "type": "paragraph",
+          "children": [
+            { "type": "text", "value": "Use " },
+            { "type": "inlineCode", "value": "text" },
+            { "type": "text", "value": " and inlineCode fragments in paragraphs." }
+          ]
+        },
+        { "type": "code", "language": "js", "value": "console.log('hello');" }
+      ]
+    }
+  ]
+}
+```
+
+Questions contain text and inline-code fragments. Answers contain paragraph and code blocks. Supported code languages are `html`, `css`, `js`, `jsx`, `tsx`, and `text`. Content has no Markdown or raw HTML format. Shiki highlights code during the build for both light and dark themes; its highlighter and grammars stay out of the browser bundle.
+
+Vite validates all topics when starting, building, or reloading changed content. Adding or removing a topic updates the catalog automatically. Invalid content stops the build or displays the development error overlay. After editing the schema, run `pnpm content:generate` and commit the regenerated types. `pnpm content:check` rejects invalid content and stale types; CI runs it as part of the TypeScript check. Vite also regenerates types during development and builds.
+
+## Checks
+
+```sh
+pnpm content:check
+pnpm typescript:check
+pnpm eslint:check
+pnpm prettier:check
+pnpm test
+pnpm exec playwright install chromium
+pnpm test:e2e
+pnpm build
+```
+
+Browser tests build the production app and test it under `/flashcards/`, including direct links, refreshes, history, learning content, syntax highlighting, quiz controls, and unknown routes. They also verify development reloads when topic files are added, corrected, or removed. `pnpm start:prod` previews the `dist/` build locally; it is a preview server, not a production hosting service.
+
+## Deployment
+
+GitHub Actions runs formatting, lint, type, content, browser, and build checks on pushes and pull requests. After all checks pass on a push to `main`, it deploys `dist/` to GitHub Pages using the workflow's `GITHUB_TOKEN` and OpenID Connect. Feature branches and pull requests do not deploy.
+
+In the repository's **Settings → Pages**, select **GitHub Actions** as the build and deployment source. The default site address is <https://ofadiman.github.io/flashcards/>. The `/flashcards/` base is configured in `vite.config.ts`; change it if the repository name or hosting path changes. Hash routes remain relative to that document, so the router does not need a separate Pages base path.
+
+The repository no longer uses Vercel. Once the GitHub Pages site is live, remove the old Vercel project or disable its deployment integration and remove the unused `VERCEL_TOKEN`, `VERCEL_ORG_ID`, and `VERCEL_PROJECT_ID` repository settings.
