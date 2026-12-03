@@ -53,6 +53,13 @@ const topicRoute = createRoute({
   },
   component: TopicLayout,
 });
+const topicIndexRoute = createRoute({
+  getParentRoute: () => topicRoute,
+  path: "/",
+  beforeLoad: () => {
+    throw notFound({ routeId: rootRoute.id });
+  },
+});
 const learnRoute = createRoute({
   getParentRoute: () => topicRoute,
   path: "learn",
@@ -67,7 +74,7 @@ const quizRoute = createRoute({
 export const router = createRouter({
   routeTree: rootRoute.addChildren([
     homeRoute,
-    topicRoute.addChildren([learnRoute, quizRoute]),
+    topicRoute.addChildren([topicIndexRoute, learnRoute, quizRoute]),
   ]),
   history: createHashHistory(),
   defaultPreload: "intent",

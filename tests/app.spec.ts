@@ -93,7 +93,12 @@ test("navigation, refresh, browser history, and unknown routes work under the Pa
   await expect(page.locator("article section")).toHaveCount(3);
   await page.goForward();
   await expect(page.getByText("3 of 3 cards left")).toBeVisible();
-  for (const route of ["/missing/learn", "/react/missing", "/missing"]) {
+  for (const route of [
+    "/missing/learn",
+    "/react/missing",
+    "/missing",
+    ...topics.flatMap(({ slug }) => [`/${slug}`, `/${slug}/`]),
+  ]) {
     await page.goto(`${base}#${route}`);
     await expect(
       page.getByRole("heading", { name: "Page not found" }),
@@ -113,6 +118,18 @@ test("quiz click, keyboard flip, left requeue, right dismissal, completion, rest
   const firstQuestion = await question.innerText();
   await card.click();
   await expect(card.locator("p").first()).toBeVisible();
+  await expect
+    .poll(async () => {
+      const cardBounds = await card.boundingBox();
+      const codeBounds = await card.locator("pre").last().boundingBox();
+      if (!cardBounds || !codeBounds)
+        throw new Error("Quiz answer code is missing");
+      return Math.round(
+        cardBounds.y + cardBounds.height - codeBounds.y - codeBounds.height,
+      );
+    })
+    .toBe(25);
+
   await page.keyboard.press("Space");
   await expect(question).toHaveText(firstQuestion);
   await page.keyboard.press("Enter");
