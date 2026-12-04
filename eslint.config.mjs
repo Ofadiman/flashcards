@@ -5,6 +5,7 @@ import tseslint from "typescript-eslint";
 
 export default defineConfig([
   globalIgnores([
+    ".agent-output/**",
     "dist/**",
     "playwright-report/**",
     "test-results/**",

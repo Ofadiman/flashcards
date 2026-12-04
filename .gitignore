@@ -9,6 +9,7 @@
 *.tsbuildinfo
 
 # Local files
+.agent-output/
 .DS_Store
 *.pem
 .env*
