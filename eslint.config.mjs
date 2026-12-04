@@ -9,6 +9,8 @@ export default defineConfig([
     "playwright-report/**",
     "test-results/**",
     "src/generated/**",
+    "src/routeTree.gen.ts",
+    ".tanstack/**",
   ]),
   js.configs.recommended,
   tseslint.configs.recommended,

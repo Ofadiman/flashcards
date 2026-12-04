@@ -15,7 +15,8 @@
     "start:prod": "vite preview --host 127.0.0.1",
     "test": "node --test scripts/content.test.ts",
     "test:e2e": "playwright test && playwright test --config playwright.dev.config.ts",
-    "typescript:check": "pnpm run content:check && tsc --noEmit"
+    "typescript:check": "pnpm run routes:generate && pnpm run content:check && tsc --noEmit",
+    "routes:generate": "tsr generate"
   },
   "dependencies": {
     "@fontsource-variable/roboto-mono": "^5.3.0",
@@ -30,6 +31,8 @@
     "@playwright/test": "^1.65.2",
     "@tailwindcss/typography": "^0.5.20",
     "@tailwindcss/vite": "^4.3.3",
+    "@tanstack/router-cli": "^1.168.1",
+    "@tanstack/router-plugin": "^1.170.0",
     "@types/node": "^26.6.6",
     "@types/react": "^19.3.0",
     "@types/react-dom": "^19.3.0",

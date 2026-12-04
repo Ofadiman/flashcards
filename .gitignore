@@ -13,3 +13,7 @@
 *.pem
 .env*
 *.log
+
+# Generated router files
+/src/routeTree.gen.ts
+/.tanstack

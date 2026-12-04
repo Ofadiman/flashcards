@@ -33,6 +33,12 @@ pnpm start:dev
 
 Open the URL printed by Portless with `/flashcards/` appended. Vite serves the app under `/flashcards/` in development and production. Routes use hash history, for example `/flashcards/#/react/learn`, so shared links and refreshes work on GitHub Pages without server rewrites.
 
+## Routing
+
+Routes use TanStack Router's file-based routing in `src/routes/`. `__root.tsx` provides the application root and not-found view, `index.tsx` is the home page, and `$topic/route.tsx` provides the topic layout and validation. `$topic/learn.tsx` and `$topic/quiz.tsx` provide the topic pages. `$topic/index.tsx` keeps bare topic URLs on the not-found page.
+
+The TanStack Vite plugin generates `src/routeTree.gen.ts` during development and builds, and automatically splits route components into separate chunks. Generated router files are ignored by Git, ESLint, and Prettier. Do not edit them by hand. `tsr.config.json` shares the route directory and output path between the Vite plugin and CLI. Run `pnpm routes:generate` to regenerate routes explicitly; `pnpm typescript:check` does this before checking types, including on a clean checkout. Hash history and the GitHub Pages base path are configured in `src/router.tsx` and `vite.config.ts`.
+
 ## Content
 
 Each topic is a JSON file in `content/`. Its filename must match its `slug`. The editor reads `schemas/topic.schema.json` through the file's `$schema` property. The schema defines the content structure and generates the application's TypeScript types in `src/generated/topic.d.ts`.
