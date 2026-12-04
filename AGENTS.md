@@ -11,5 +11,5 @@
 
 ## Validation
 
-- Use [README.md](README.md) for setup and validation guidance; use the package scripts and CI configuration as the source of truth for check commands.
+- Use `mise.toml`, package scripts, and CI configuration as the source of truth for setup and validation commands.
 - Run checks relevant to the changed files before committing and pushing.
