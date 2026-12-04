@@ -150,3 +150,95 @@ for (const action of ["Later", "Reload"]) {
     }
   });
 }
+
+test("a quick Later click keeps the update prompt dismissed", async ({
+  browser,
+}) => {
+  const server = await startPwaServer();
+  const context = await browser.newContext();
+  try {
+    const page = await context.newPage();
+    await page.goto(`${server.url}#/css/quiz`);
+    await waitForWorker(page);
+    await expect(page.getByText("3 of 3 cards left")).toBeVisible();
+    const dismissed = page.evaluate(
+      () =>
+        new Promise<void>((resolve) => {
+          // Act before Workbox's delayed waiting event, like a fast user click.
+          const observer = new MutationObserver(() => {
+            const button = Array.from(
+              document.querySelectorAll<HTMLButtonElement>(
+                '[role="status"] button',
+              ),
+            ).find((button) => button.textContent === "Later");
+            if (button) {
+              observer.disconnect();
+              button.click();
+              resolve();
+            }
+          });
+          observer.observe(document.body, { childList: true, subtree: true });
+        }),
+    );
+    server.update();
+    await page.evaluate(async () => {
+      await (await navigator.serviceWorker.getRegistration())!.update();
+    });
+    await dismissed;
+    // The library emits a second notification after a 200 ms waiting timer.
+    await page.waitForTimeout(500);
+    await expect(page.getByRole("status", { name: "App update" })).toHaveCount(
+      0,
+    );
+    await expect(page.getByText("3 of 3 cards left")).toBeVisible();
+  } finally {
+    await context.close();
+    await server.close();
+  }
+});
+
+test("a preloaded quiz still opens offline after another tab updates", async ({
+  browser,
+}) => {
+  const server = await startPwaServer();
+  const context = await browser.newContext();
+  try {
+    const deferred = await context.newPage();
+    const quizRequests: string[] = [];
+    deferred.on("request", (request) => {
+      if (/\/quiz-[^/]+\.js$/.test(new URL(request.url()).pathname))
+        quizRequests.push(request.url());
+    });
+    await deferred.goto(server.url);
+    await waitForWorker(deferred);
+    const quizLink = deferred
+      .getByRole("link", { name: "Quiz", exact: true })
+      .first();
+    await quizLink.hover();
+    await expect.poll(() => quizRequests.length).toBeGreaterThan(0);
+
+    const accepting = await context.newPage();
+    await accepting.goto(`${server.url}#/css/quiz`);
+    await expect(accepting.getByText("3 of 3 cards left")).toBeVisible();
+    server.update();
+    await accepting.evaluate(async () => {
+      await (await navigator.serviceWorker.getRegistration())!.update();
+    });
+    await deferred.getByRole("button", { name: "Later", exact: true }).click();
+    await accepting
+      .getByRole("button", { name: "Reload", exact: true })
+      .click();
+    await expect(accepting.locator('script[src*="/assets/v2-"]')).toHaveCount(
+      1,
+    );
+    await expect(accepting.getByText("3 of 3 cards left")).toBeVisible();
+
+    await context.setOffline(true);
+    await quizLink.click();
+    await expect(deferred.locator(".cursor-grab").last()).toBeVisible();
+    await expect(deferred.getByText("3 of 3 cards left")).toBeVisible();
+  } finally {
+    await context.close();
+    await server.close();
+  }
+});

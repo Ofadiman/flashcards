@@ -1,8 +1,11 @@
+import { useState } from "react";
 import { useRegisterSW } from "virtual:pwa-register/react";
 
 export function PwaUpdate() {
+  // Workbox can notify twice for one update; Later defers for this whole visit.
+  const [dismissed, setDismissed] = useState(false);
   const {
-    needRefresh: [needRefresh, setNeedRefresh],
+    needRefresh: [needRefresh],
     updateServiceWorker,
   } = useRegisterSW({
     onNeedReload() {
@@ -28,7 +31,7 @@ export function PwaUpdate() {
     await updateServiceWorker(true);
   }
 
-  if (!needRefresh) return null;
+  if (!needRefresh || dismissed) return null;
 
   return (
     <aside
@@ -47,7 +50,7 @@ export function PwaUpdate() {
         </button>
         <button
           type="button"
-          onClick={() => setNeedRefresh(false)}
+          onClick={() => setDismissed(true)}
           className="rounded-full border border-zinc-300 px-4 py-2 hover:bg-zinc-100 dark:border-zinc-700 dark:hover:bg-zinc-900"
         >
           Later
