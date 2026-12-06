@@ -71,7 +71,7 @@ jobs:
       - name: Run TypeScript check
         run: pnpm run types:check
 
-  test:
+  playwright:
     runs-on: ubuntu-26.04
     steps:
       - uses: actions/checkout@v7.0.1
@@ -87,7 +87,7 @@ jobs:
 
   deploy:
     if: github.event_name == 'push' && github.ref == 'refs/heads/main'
-    needs: [actionlint, build, eslint, prettier, typescript, test]
+    needs: [actionlint, build, eslint, prettier, typescript, playwright]
     runs-on: ubuntu-26.04
     permissions:
       pages: write
