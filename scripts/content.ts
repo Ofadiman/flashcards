@@ -5,20 +5,20 @@ import { Ajv, type SchemaObject } from "ajv";
 import { compile, type JSONSchema } from "json-schema-to-typescript";
 import type { Topic } from "../src/generated/topic.d.ts";
 
-export const projectDirectory = fileURLToPath(new URL("../", import.meta.url));
-export const contentDirectory = path.join(projectDirectory, "content");
-export const schemaPath = path.join(
-  projectDirectory,
+export const PROJECT_DIRECTORY = fileURLToPath(new URL("../", import.meta.url));
+export const CONTENT_DIRECTORY = path.join(PROJECT_DIRECTORY, "content");
+export const SCHEMA_PATH = path.join(
+  PROJECT_DIRECTORY,
   "schemas/topic.schema.json",
 );
-const typesPath = path.join(projectDirectory, "src/generated/topic.d.ts");
+const TYPES_PATH = path.join(PROJECT_DIRECTORY, "src/generated/topic.d.ts");
 
 export async function readSchema() {
-  return JSON.parse(await readFile(schemaPath, "utf8")) as JSONSchema;
+  return JSON.parse(await readFile(SCHEMA_PATH, "utf8")) as JSONSchema;
 }
 
 export async function loadTopics(
-  directory = contentDirectory,
+  directory = CONTENT_DIRECTORY,
 ): Promise<Topic[]> {
   const ajv = new Ajv({ allErrors: true });
   const validate = ajv.compile<Topic>((await readSchema()) as SchemaObject);
@@ -56,12 +56,12 @@ export async function generateTypes(write = false) {
       printWidth: 80,
     },
   });
-  const existing = await readFile(typesPath, "utf8").catch(() => "");
+  const existing = await readFile(TYPES_PATH, "utf8").catch(() => "");
   if (source !== existing) {
     if (!write)
       throw new Error("Schema types are stale. Run pnpm content:generate.");
-    await mkdir(path.dirname(typesPath), { recursive: true });
-    await writeFile(typesPath, source);
+    await mkdir(path.dirname(TYPES_PATH), { recursive: true });
+    await writeFile(TYPES_PATH, source);
   }
 }
 

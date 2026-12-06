@@ -4,7 +4,7 @@ import { useRef } from "react";
 import { useHotkeys } from "react-hotkeys-hook";
 import { Answer } from "@/components/Answer/Answer";
 import { Question } from "@/components/Question/Question";
-import { proseClassName } from "@/lib/prose";
+import { PROSE_CLASS_NAME } from "@/lib/prose";
 import {
   CARD_VARIANTS,
   SWIPE_THRESHOLD,
@@ -87,7 +87,7 @@ export function Quiz({ cards, topicSlug }: QuizProps) {
               className="cursor-grab rounded-2xl border border-zinc-200 bg-background p-6 shadow-sm active:cursor-grabbing dark:border-zinc-800"
             >
               <div
-                className={`${proseClassName} prose-h2:mt-0 [&_pre]:break-words [&_pre]:whitespace-pre-wrap`}
+                className={`${PROSE_CLASS_NAME} prose-h2:mt-0 [&_pre]:break-words [&_pre]:whitespace-pre-wrap`}
               >
                 {isAnswerVisible ? (
                   <Answer card={currentCard} />

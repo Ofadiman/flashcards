@@ -6,10 +6,10 @@ import { defineConfig } from "vite";
 import { VitePWA } from "vite-plugin-pwa";
 import { contentPlugin } from "./scripts/content-plugin.ts";
 
-const base = "/flashcards/";
+const BASE_PATH = "/flashcards/" as const;
 
 export default defineConfig({
-  base,
+  base: BASE_PATH,
   plugins: [
     tanstackRouter({ target: "react", autoCodeSplitting: true }),
     contentPlugin(),
@@ -17,16 +17,16 @@ export default defineConfig({
     react(),
     VitePWA({
       registerType: "prompt",
-      scope: base,
+      scope: BASE_PATH,
       manifest: {
-        id: base,
+        id: BASE_PATH,
         name: "Flash Cards",
         short_name: "Flash Cards",
         description:
           "Learn topics with question and answer flashcards and randomized quizzes.",
         lang: "en",
-        start_url: base,
-        scope: base,
+        start_url: BASE_PATH,
+        scope: BASE_PATH,
         display: "standalone",
         theme_color: "#171717",
         background_color: "#ffffff",
@@ -57,7 +57,7 @@ export default defineConfig({
           "icons/*.{png,svg}",
           "favicon.ico",
         ],
-        navigateFallback: `${base}index.html`,
+        navigateFallback: `${BASE_PATH}index.html`,
         cleanupOutdatedCaches: true,
         clientsClaim: true,
         skipWaiting: false,

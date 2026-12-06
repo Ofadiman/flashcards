@@ -1,6 +1,6 @@
 import type { Config } from "prettier";
 
-const config: Config = {
+const CONFIG = {
   proseWrap: "never",
   overrides: [
     {
@@ -10,6 +10,6 @@ const config: Config = {
       },
     },
   ],
-};
+} as const satisfies Config;
 
-export default config;
+export default CONFIG;

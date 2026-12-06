@@ -16,9 +16,10 @@ const test = base.extend<{ updateServer: UpdateServer }>({
   },
 });
 
-const cardCount = css.cards.length;
-const fullProgress = `${cardCount} of ${cardCount} cards left`;
-const partialProgress = `${cardCount - 1} of ${cardCount} cards left`;
+const CARD_COUNT = css.cards.length;
+const FULL_PROGRESS = `${CARD_COUNT} of ${CARD_COUNT} cards left` as const;
+const PARTIAL_PROGRESS =
+  `${CARD_COUNT - 1} of ${CARD_COUNT} cards left` as const;
 
 function cssTopicRow(page: Page) {
   return page.getByRole("listitem").filter({
@@ -55,20 +56,20 @@ test("open a lesson and take a quiz offline after visiting the topic list once",
   await expect(page.getByRole("heading", { level: 1 })).toHaveText(css.title);
   await expect(
     page.getByRole("article").getByRole("heading", { level: 2 }),
-  ).toHaveCount(cardCount);
+  ).toHaveCount(CARD_COUNT);
 
   await page
     .getByRole("navigation")
     .getByRole("link", { name: "Quiz" })
     .click();
   const quiz = page.getByRole("main");
-  await expect(quiz.getByText(fullProgress)).toBeVisible();
+  await expect(quiz.getByText(FULL_PROGRESS)).toBeVisible();
   await quiz.getByRole("heading", { level: 2 }).click();
   await expect(
-    quiz.locator("p, pre").filter({ hasNotText: fullProgress }).first(),
+    quiz.locator("p, pre").filter({ hasNotText: FULL_PROGRESS }).first(),
   ).toBeVisible();
   await page.keyboard.press("ArrowRight");
-  await expect(quiz.getByText(partialProgress)).toBeVisible();
+  await expect(quiz.getByText(PARTIAL_PROGRESS)).toBeVisible();
 });
 
 test("choosing Later on an update keeps quiz progress", async ({
@@ -76,10 +77,10 @@ test("choosing Later on an update keeps quiz progress", async ({
   updateServer,
 }) => {
   await cssTopicRow(page).getByRole("link", { name: "Quiz" }).click();
-  await expect(page.getByText(fullProgress)).toBeVisible();
+  await expect(page.getByText(FULL_PROGRESS)).toBeVisible();
   await waitForOfflineAvailability(page);
   await page.keyboard.press("ArrowRight");
-  const inProgress = page.getByText(partialProgress);
+  const inProgress = page.getByText(PARTIAL_PROGRESS);
   await expect(inProgress).toBeVisible();
 
   await publishUpdate(page, updateServer);
@@ -92,7 +93,7 @@ test("choosing Later on an update keeps quiz progress", async ({
   await expect(inProgress).toBeVisible();
   await page.keyboard.press("ArrowRight");
   await expect(
-    page.getByText(`${cardCount - 2} of ${cardCount} cards left`),
+    page.getByText(`${CARD_COUNT - 2} of ${CARD_COUNT} cards left`),
   ).toBeVisible();
   await expect(prompt).toBeHidden();
 });
@@ -121,9 +122,9 @@ test("reloading an update offline restarts the quiz and leaves the other tab usa
 
   const accepting = await context.newPage();
   await accepting.goto(`${updateServer.url}#/${css.slug}/quiz`);
-  await expect(accepting.getByText(fullProgress)).toBeVisible();
+  await expect(accepting.getByText(FULL_PROGRESS)).toBeVisible();
   await accepting.keyboard.press("ArrowRight");
-  const inProgress = accepting.getByText(partialProgress);
+  const inProgress = accepting.getByText(PARTIAL_PROGRESS);
   await expect(inProgress).toBeVisible();
 
   await publishUpdate(accepting, updateServer);
@@ -136,7 +137,7 @@ test("reloading an update offline restarts the quiz and leaves the other tab usa
   await expect(inProgress).toBeVisible();
   await context.setOffline(true);
   await prompt.getByRole("button", { name: "Reload" }).click();
-  await expect(accepting.getByText(fullProgress)).toBeVisible();
+  await expect(accepting.getByText(FULL_PROGRESS)).toBeVisible();
   await expect(prompt).toBeHidden();
   await accepting.keyboard.press("ArrowRight");
   await expect(inProgress).toBeVisible();
@@ -152,5 +153,5 @@ test("reloading an update offline restarts the quiz and leaves the other tab usa
   await expect(
     page.getByRole("main").getByRole("heading", { level: 2 }),
   ).toBeVisible();
-  await expect(page.getByText(fullProgress)).toBeVisible();
+  await expect(page.getByText(FULL_PROGRESS)).toBeVisible();
 });

@@ -11,6 +11,11 @@
 - Use `mise.toml`, package scripts, and CI configuration as the source of truth for setup and validation commands.
 - Run checks relevant to the changed files before committing and pushing.
 
+## Constants
+
+- Name fixed values in `CONSTANT_CASE`, including configuration values, labels, and paths resolved once at module load.
+- Use `as const` on TypeScript constant initializers that are literals, including objects, arrays, and template literals.
+
 ## React component structure
 
 Keep companion files next to the component and give them the same filename stem. `Component` stands for that stem in the patterns below. Create each file when its role applies.

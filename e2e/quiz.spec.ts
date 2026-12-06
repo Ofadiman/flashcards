@@ -1,7 +1,7 @@
 import { expect, test, type Locator, type Page } from "@playwright/test";
 import css from "../content/css.json" with { type: "json" };
 
-const cardCount = css.cards.length;
+const CARD_COUNT = css.cards.length;
 
 async function dragCard(page: Page, question: Locator, distance: number) {
   const bounds = await question.boundingBox();
@@ -32,9 +32,11 @@ test("reveal an answer, revisit a skipped card, and finish and restart a quiz wi
     { exact: true },
   );
   const fullProgress = quiz.getByText(
-    `${cardCount} of ${cardCount} cards left`,
+    `${CARD_COUNT} of ${CARD_COUNT} cards left`,
   );
-  const completion = quiz.getByText(`You went through all ${cardCount} cards.`);
+  const completion = quiz.getByText(
+    `You went through all ${CARD_COUNT} cards.`,
+  );
 
   await question.click();
   await expect(answer).toBeVisible();
@@ -47,10 +49,10 @@ test("reveal an answer, revisit a skipped card, and finish and restart a quiz wi
   await expect(fullProgress).toBeVisible();
   await expect(question).toHaveCount(1);
   await expect(question).not.toHaveText(firstQuestion);
-  for (let remaining = cardCount - 1; remaining > 0; remaining--) {
+  for (let remaining = CARD_COUNT - 1; remaining > 0; remaining--) {
     await page.keyboard.press("ArrowRight");
     await expect(
-      quiz.getByText(`${remaining} of ${cardCount} cards left`),
+      quiz.getByText(`${remaining} of ${CARD_COUNT} cards left`),
     ).toBeVisible();
   }
   await expect(question).toHaveText([firstQuestion]);
@@ -59,7 +61,7 @@ test("reveal an answer, revisit a skipped card, and finish and restart a quiz wi
 
   await quiz.getByRole("button", { name: "Start again" }).click();
   await expect(fullProgress).toBeVisible();
-  for (let remaining = cardCount; remaining > 0; remaining--) {
+  for (let remaining = CARD_COUNT; remaining > 0; remaining--) {
     await page.keyboard.press("ArrowRight");
   }
   await expect(completion).toBeVisible();
@@ -76,7 +78,7 @@ test("dragging left skips a card and dragging right marks a card as finished", a
   const firstQuestion = await question.innerText();
   await dragCard(page, question, -220);
   await expect(
-    quiz.getByText(`${cardCount} of ${cardCount} cards left`),
+    quiz.getByText(`${CARD_COUNT} of ${CARD_COUNT} cards left`),
   ).toBeVisible();
   await expect(
     quiz.getByRole("heading", { name: firstQuestion, exact: true }),
@@ -85,7 +87,7 @@ test("dragging left skips a card and dragging right marks a card as finished", a
   const secondQuestion = await question.innerText();
   await dragCard(page, question, 220);
   await expect(
-    quiz.getByText(`${cardCount - 1} of ${cardCount} cards left`),
+    quiz.getByText(`${CARD_COUNT - 1} of ${CARD_COUNT} cards left`),
   ).toBeVisible();
   await expect(
     quiz.getByRole("heading", { name: secondQuestion, exact: true }),

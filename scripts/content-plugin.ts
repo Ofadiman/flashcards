@@ -2,14 +2,14 @@ import path from "node:path";
 import { createHighlighter } from "shiki";
 import type { Plugin } from "vite";
 import {
-  contentDirectory,
+  CONTENT_DIRECTORY,
   generateTypes,
   loadTopics,
-  schemaPath,
+  SCHEMA_PATH,
 } from "./content.ts";
 
-const moduleId = "virtual:flashcards";
-const resolvedId = `\0${moduleId}`;
+const MODULE_ID = "virtual:flashcards" as const;
+const RESOLVED_ID = `\0${MODULE_ID}` as const;
 
 export function contentPlugin(): Plugin {
   return {
@@ -20,29 +20,29 @@ export function contentPlugin(): Plugin {
     },
     configureServer(devServer) {
       // Watch the directory as well, so adding or deleting a topic reloads the catalog.
-      devServer.watcher.add([contentDirectory, schemaPath]);
+      devServer.watcher.add([CONTENT_DIRECTORY, SCHEMA_PATH]);
       devServer.watcher.on("all", (event, file) => {
         if (!["add", "change", "unlink"].includes(event)) return;
         if (
-          file !== schemaPath &&
-          !(path.dirname(file) === contentDirectory && file.endsWith(".json"))
+          file !== SCHEMA_PATH &&
+          !(path.dirname(file) === CONTENT_DIRECTORY && file.endsWith(".json"))
         )
           return;
-        const module = devServer.moduleGraph.getModuleById(resolvedId);
+        const module = devServer.moduleGraph.getModuleById(RESOLVED_ID);
         if (module) devServer.moduleGraph.invalidateModule(module);
         devServer.ws.send({ type: "full-reload" });
       });
     },
     resolveId(id) {
-      return id === moduleId ? resolvedId : undefined;
+      return id === MODULE_ID ? RESOLVED_ID : undefined;
     },
     async load(id) {
-      if (id !== resolvedId) return;
-      this.addWatchFile(schemaPath);
+      if (id !== RESOLVED_ID) return;
+      this.addWatchFile(SCHEMA_PATH);
       await generateTypes(true);
       const topics = await loadTopics();
       for (const topic of topics)
-        this.addWatchFile(path.join(contentDirectory, `${topic.slug}.json`));
+        this.addWatchFile(path.join(CONTENT_DIRECTORY, `${topic.slug}.json`));
       const blocks = topics.flatMap((topic) =>
         topic.cards.flatMap((card) =>
           card.answer.filter((block) => block.type === "code"),

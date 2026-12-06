@@ -1,6 +1,6 @@
 import { defineConfig, devices } from "@playwright/test";
 
-const baseURL = "http://127.0.0.1:4318/flashcards/";
+const BASE_URL = "http://127.0.0.1:4318/flashcards/" as const;
 
 export default defineConfig({
   testDir: "./e2e",
@@ -8,13 +8,13 @@ export default defineConfig({
   forbidOnly: Boolean(process.env["CI"]),
   retries: process.env["CI"] ? 1 : 0,
   use: {
-    baseURL,
+    baseURL: BASE_URL,
     trace: "retain-on-failure",
   },
   projects: [{ name: "chromium", use: { ...devices["Desktop Chrome"] } }],
   webServer: {
     command: "pnpm build && pnpm start:prod --port 4318 --strictPort",
-    url: baseURL,
+    url: BASE_URL,
     reuseExistingServer: !process.env["CI"],
   },
 });
