@@ -10,7 +10,6 @@ export default defineConfig([
     "dist/**",
     "playwright-report/**",
     "test-results/**",
-    "src/generated/**",
     "src/routeTree.gen.ts",
     ".tanstack/**",
   ]),

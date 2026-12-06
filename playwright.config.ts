@@ -24,7 +24,6 @@ export default defineConfig({
           clean: false,
           sourceFilter: (source) =>
             source.startsWith("src/") &&
-            !source.startsWith("src/generated/") &&
             source !== "src/routeTree.gen.ts" &&
             source !== APP_ENTRY_POINT,
         },

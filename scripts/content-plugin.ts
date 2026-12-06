@@ -1,31 +1,32 @@
 import path from "node:path";
+import { fileURLToPath } from "node:url";
 import { createHighlighter } from "shiki";
-import type { Plugin } from "vite";
-import {
-  CONTENT_DIRECTORY,
-  generateTypes,
-  loadTopics,
-  SCHEMA_PATH,
-} from "./content.ts";
+import { runnerImport, type Plugin } from "vite";
 
 const MODULE_ID = "virtual:flashcards" as const;
 const RESOLVED_ID = `\0${MODULE_ID}` as const;
+const CONTENT_DIRECTORY = fileURLToPath(new URL("../content", import.meta.url));
+const CONTENT_MODULE = fileURLToPath(new URL("./content.ts", import.meta.url));
+const TOPIC_SCHEMA_PATH = fileURLToPath(
+  new URL("../schemas/topic.schema.ts", import.meta.url),
+);
 
 export function contentPlugin(): Plugin {
   return {
     name: "flashcards-content",
-    async buildStart() {
-      await generateTypes(true);
-      await loadTopics();
-    },
     configureServer(devServer) {
       // Watch the directory as well, so adding or deleting a topic reloads the catalog.
-      devServer.watcher.add([CONTENT_DIRECTORY, SCHEMA_PATH]);
+      devServer.watcher.add([
+        CONTENT_DIRECTORY,
+        CONTENT_MODULE,
+        TOPIC_SCHEMA_PATH,
+      ]);
       devServer.watcher.on("all", (event, file) => {
         if (!["add", "change", "unlink"].includes(event)) return;
         if (
-          file !== SCHEMA_PATH &&
-          !(path.dirname(file) === CONTENT_DIRECTORY && file.endsWith(".json"))
+          file !== CONTENT_MODULE &&
+          file !== TOPIC_SCHEMA_PATH &&
+          !(path.dirname(file) === CONTENT_DIRECTORY && file.endsWith(".ts"))
         )
           return;
         const module = devServer.moduleGraph.getModuleById(RESOLVED_ID);
@@ -38,11 +39,11 @@ export function contentPlugin(): Plugin {
     },
     async load(id) {
       if (id !== RESOLVED_ID) return;
-      this.addWatchFile(SCHEMA_PATH);
-      await generateTypes(true);
-      const topics = await loadTopics();
-      for (const topic of topics)
-        this.addWatchFile(path.join(CONTENT_DIRECTORY, `${topic.slug}.json`));
+      this.addWatchFile(CONTENT_MODULE);
+      const { module, dependencies } =
+        await runnerImport<typeof import("./content.ts")>(CONTENT_MODULE);
+      for (const file of dependencies) this.addWatchFile(file);
+      const topics = module.TOPICS;
       const blocks = topics.flatMap((topic) =>
         topic.cards.flatMap((card) =>
           card.answer.filter((block) => block.type === "code"),

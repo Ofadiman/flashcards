@@ -1,5 +1,5 @@
 import { expect, type Locator, type Page } from "@playwright/test";
-import css from "../../content/css.json" with { type: "json" };
+import css from "../../content/css.ts";
 import { test } from "../helpers/coverage";
 
 const CARD_COUNT = css.cards.length;
@@ -26,8 +26,10 @@ test("reveal an answer, revisit a skipped card, and finish and restart a quiz wi
     ({ question }) =>
       question.map(({ value }) => value).join("") === firstQuestion,
   );
-  const paragraph = firstCard?.answer.find(({ type }) => type === "paragraph");
-  if (!paragraph?.children) throw new Error("The quiz answer is missing.");
+  const paragraph = firstCard?.answer.find(
+    (block) => block.type === "paragraph",
+  );
+  if (!paragraph) throw new Error("The quiz answer is missing.");
   const answer = quiz.getByText(
     paragraph.children.map(({ value }) => value).join(""),
     { exact: true },
