@@ -41,6 +41,6 @@
     "allowImportingTsExtensions": true,
     "erasableSyntaxOnly": true
   },
-  "include": ["src", "scripts", "tests", "*.ts", "*.mjs"],
+  "include": ["src", "scripts", "e2e", "*.ts", "*.mjs"],
   "exclude": ["node_modules", "dist", "playwright-report", "test-results"]
 }
