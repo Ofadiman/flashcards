@@ -45,7 +45,7 @@ jobs:
       - name: Install dependencies
         run: pnpm install --frozen-lockfile
       - name: Run ESLint check
-        run: pnpm run eslint:check
+        run: pnpm run lint:check
 
   prettier:
     runs-on: ubuntu-26.04
@@ -57,7 +57,7 @@ jobs:
       - name: Install dependencies
         run: pnpm install --frozen-lockfile
       - name: Run Prettier check
-        run: pnpm run prettier:check
+        run: pnpm run format:check
 
   typescript:
     runs-on: ubuntu-26.04
@@ -69,7 +69,7 @@ jobs:
       - name: Install dependencies
         run: pnpm install --frozen-lockfile
       - name: Run TypeScript check
-        run: pnpm run typescript:check
+        run: pnpm run types:check
 
   test:
     runs-on: ubuntu-26.04
