@@ -9,10 +9,14 @@ import { contentPlugin } from "./scripts/content-plugin.ts";
 
 const BASE_PATH = "/flashcards/" as const;
 const COVERAGE_MODE = "coverage" as const;
+const COVERAGE_OUTPUT_DIRECTORY = "coverage/build" as const;
 
 export default defineConfig(({ mode }) => ({
   base: BASE_PATH,
-  build: { sourcemap: mode === COVERAGE_MODE ? "hidden" : false },
+  build:
+    mode === COVERAGE_MODE
+      ? { outDir: COVERAGE_OUTPUT_DIRECTORY, sourcemap: "hidden" }
+      : {},
   plugins: [
     tanstackRouter({ target: "react", autoCodeSplitting: true }),
     contentPlugin(),

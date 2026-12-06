@@ -4,8 +4,8 @@
   "private": true,
   "type": "module",
   "scripts": {
-    "build": "vite build",
     "build:coverage": "vite build --mode coverage",
+    "build:prod": "vite build",
     "content:check": "node scripts/content.ts --check",
     "content:generate": "node scripts/content.ts --write",
     "format:check": "prettier . --check",
@@ -13,8 +13,9 @@
     "lint:check": "eslint",
     "lint:fix": "eslint --fix",
     "routes:generate": "tsr generate",
-    "start:dev": "portless run --name flashcards vite --host 127.0.0.1",
-    "start:prod": "vite preview --host 127.0.0.1",
+    "start:coverage": "portless run --name flashcards.coverage vite preview --mode coverage --host 127.0.0.1",
+    "start:dev": "portless run --name flashcards.dev vite --host 127.0.0.1",
+    "start:prod": "portless run --name flashcards.prod vite preview --host 127.0.0.1",
     "test:e2e": "playwright test",
     "types:check": "pnpm run routes:generate && pnpm run content:check && tsc --noEmit"
   },

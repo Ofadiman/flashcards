@@ -13,7 +13,8 @@ export default defineConfig({
   },
   projects: [{ name: "chromium", use: { ...devices["Desktop Chrome"] } }],
   webServer: {
-    command: "pnpm build && pnpm start:prod --port 4318 --strictPort",
+    command:
+      "pnpm run build:prod && pnpm exec vite preview --host 127.0.0.1 --port 4318 --strictPort",
     url: BASE_URL,
     reuseExistingServer: !process.env["CI"],
   },
