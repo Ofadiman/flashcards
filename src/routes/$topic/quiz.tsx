@@ -1,15 +1,14 @@
 import { createFileRoute } from "@tanstack/react-router";
-import { QuizPage } from "@/components/QuizPage/QuizPage";
-import { formatPageTitle } from "@/components/QuizPage/QuizPage.i18n";
+import { Quiz } from "@/components/Quiz/Quiz";
 
 export const Route = createFileRoute("/$topic/quiz")({
   component: QuizRoute,
   head: ({ match }) => ({
-    meta: [{ title: formatPageTitle(match.context.topic.title) }],
+    meta: [{ title: `${match.context.topic.title} quiz | Flash Cards` }],
   }),
 });
 
 function QuizRoute() {
   const { topic } = Route.useRouteContext();
-  return <QuizPage topic={topic} />;
+  return <Quiz key={topic.slug} cards={topic.cards} topicSlug={topic.slug} />;
 }

@@ -1,15 +1,25 @@
 import { createFileRoute } from "@tanstack/react-router";
-import { LearningPage } from "@/components/LearningPage/LearningPage";
-import { formatPageTitle } from "@/components/LearningPage/LearningPage.i18n";
+import { Answer } from "@/components/Answer/Answer";
+import { Question } from "@/components/Question/Question";
+import { PROSE_CLASS_NAME } from "@/lib/prose";
 
 export const Route = createFileRoute("/$topic/learn")({
   component: LearningRoute,
   head: ({ match }) => ({
-    meta: [{ title: formatPageTitle(match.context.topic.title) }],
+    meta: [{ title: `Learn ${match.context.topic.title} | Flash Cards` }],
   }),
 });
 
 function LearningRoute() {
   const { topic } = Route.useRouteContext();
-  return <LearningPage topic={topic} />;
+  return (
+    <article className={PROSE_CLASS_NAME}>
+      {topic.cards.map((card, index) => (
+        <section key={index}>
+          <Question card={card} />
+          <Answer card={card} />
+        </section>
+      ))}
+    </article>
+  );
 }
