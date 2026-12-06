@@ -14,7 +14,6 @@
     "routes:generate": "tsr generate",
     "start:dev": "portless run --name flashcards vite --host 127.0.0.1",
     "start:prod": "vite preview --host 127.0.0.1",
-    "test": "node --test scripts/content.test.ts",
     "test:e2e": "playwright test && playwright test --config playwright.dev.config.ts",
     "types:check": "pnpm run routes:generate && pnpm run content:check && tsc --noEmit"
   },
