@@ -3,6 +3,20 @@ import css from "../../content/css.ts";
 import { test } from "../helpers/coverage";
 
 const CARD_COUNT = css.cards.length;
+const EXPECTED_ANSWERS = [
+  {
+    question: "How does the CSS cascade",
+    answer: "The cascade compares competing declarations",
+  },
+  {
+    question: "What is the difference between display: none",
+    answer: "All three hide an element",
+  },
+  {
+    question: "What is a stacking context",
+    answer: "A stacking context is a group of elements",
+  },
+] as const;
 
 async function dragCard(page: Page, question: Locator, distance: number) {
   const bounds = await question.boundingBox();
@@ -22,18 +36,12 @@ test("reveal an answer, revisit a skipped card, and finish and restart a quiz wi
   const quiz = page.getByRole("main");
   const question = quiz.getByRole("heading", { level: 2 });
   const firstQuestion = await question.innerText();
-  const firstCard = css.cards.find(
-    ({ question }) =>
-      question.map(({ value }) => value).join("") === firstQuestion,
-  );
-  const paragraph = firstCard?.answer.find(
-    (block) => block.type === "paragraph",
-  );
-  if (!paragraph) throw new Error("The quiz answer is missing.");
-  const answer = quiz.getByText(
-    paragraph.children.map(({ value }) => value).join(""),
-    { exact: true },
-  );
+  const expectedAnswer = EXPECTED_ANSWERS.find(({ question }) =>
+    firstQuestion.startsWith(question),
+  )?.answer;
+  if (!expectedAnswer)
+    throw new Error(`Unexpected quiz question: ${firstQuestion}`);
+  const answer = quiz.getByText(expectedAnswer);
   const fullProgress = quiz.getByText(
     `${CARD_COUNT} of ${CARD_COUNT} cards left`,
   );

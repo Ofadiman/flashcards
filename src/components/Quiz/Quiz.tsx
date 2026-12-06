@@ -2,8 +2,6 @@ import { AnimatePresence, MotionConfig, motion } from "motion/react";
 import { Link } from "@tanstack/react-router";
 import { useRef } from "react";
 import { useHotkeys } from "react-hotkeys-hook";
-import { Answer } from "@/components/Answer/Answer";
-import { Question } from "@/components/Question/Question";
 import { PROSE_CLASS_NAME } from "@/lib/prose";
 import {
   CARD_VARIANTS,
@@ -46,6 +44,7 @@ export function Quiz({ cards, topicSlug }: QuizProps) {
       event.target.closest("a, button") !== null,
   });
 
+  // The content plugin renders card Markdown with raw HTML disabled.
   return (
     <MotionConfig reducedMotion="user">
       <p className="text-sm text-zinc-500">
@@ -90,9 +89,13 @@ export function Quiz({ cards, topicSlug }: QuizProps) {
                 className={`${PROSE_CLASS_NAME} prose-h2:mt-0 [&_pre]:break-words [&_pre]:whitespace-pre-wrap`}
               >
                 {isAnswerVisible ? (
-                  <Answer card={currentCard} />
+                  <div
+                    dangerouslySetInnerHTML={{ __html: currentCard.answer }}
+                  />
                 ) : (
-                  <Question card={currentCard} />
+                  <h2
+                    dangerouslySetInnerHTML={{ __html: currentCard.question }}
+                  />
                 )}
               </div>
             </motion.div>

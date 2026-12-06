@@ -3,5 +3,4 @@
 
 declare module "virtual:flashcards" {
   export const topics: import("../schemas/topic.schema.ts").Topic[];
-  export const highlightedCode: Record<string, string>;
 }

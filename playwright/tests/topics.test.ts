@@ -17,11 +17,11 @@ test("read a topic's questions, explanations, and code examples", async ({
 
   await expect(page).toHaveTitle("Learn CSS | Flash Cards");
   const lesson = page.getByRole("article");
-  await expect(lesson.getByRole("heading", { level: 2 })).toHaveText(
-    css.cards.map(({ question }) =>
-      question.map(({ value }) => value).join(""),
-    ),
-  );
+  await expect(lesson.getByRole("heading", { level: 2 })).toHaveText([
+    "How does the CSS cascade decide which declaration wins when several rules set the same property on an element?",
+    "What is the difference between display: none, visibility: hidden, and opacity: 0 in CSS?",
+    "What is a stacking context in CSS, and why can an element with z-index: 9999 still appear behind an element with z-index: 2?",
+  ]);
   await expect(
     lesson.getByText(/The cascade compares competing declarations/),
   ).toBeVisible();
