@@ -3,32 +3,19 @@ import tailwindcss from "@tailwindcss/vite";
 import react from "@vitejs/plugin-react";
 import { tanstackRouter } from "@tanstack/router-plugin/vite";
 import { defineConfig } from "vite";
-import istanbul from "vite-plugin-istanbul";
 import { VitePWA } from "vite-plugin-pwa";
 import { contentPlugin } from "./scripts/content-plugin.ts";
 
 const BASE_PATH = "/flashcards/" as const;
-const COVERAGE_MODE = "coverage" as const;
-const COVERAGE_OUTPUT_DIRECTORY = "coverage/build" as const;
 
-export default defineConfig(({ mode }) => ({
+export default defineConfig({
   base: BASE_PATH,
-  build:
-    mode === COVERAGE_MODE
-      ? { outDir: COVERAGE_OUTPUT_DIRECTORY, sourcemap: "hidden" }
-      : {},
+  build: { sourcemap: "hidden" },
   plugins: [
     tanstackRouter({ target: "react", autoCodeSplitting: true }),
     contentPlugin(),
     tailwindcss(),
     react(),
-    mode === COVERAGE_MODE &&
-      istanbul({
-        forceBuildInstrument: true,
-        include: "src/**",
-        exclude: ["src/routeTree.gen.ts", "src/generated/**", "src/**/*.d.ts"],
-        extension: [".ts", ".tsx", ".tsx?tsr-split=component"],
-      }),
     VitePWA({
       registerType: "prompt",
       scope: BASE_PATH,
@@ -79,4 +66,4 @@ export default defineConfig(({ mode }) => ({
     }),
   ],
   resolve: { alias: { "@": fileURLToPath(new URL("./src", import.meta.url)) } },
-}));
+});

@@ -1,5 +1,6 @@
-import { expect, test, type Locator, type Page } from "@playwright/test";
+import { expect, type Locator, type Page } from "@playwright/test";
 import css from "../content/css.json" with { type: "json" };
+import { test } from "./helpers/coverage";
 
 const CARD_COUNT = css.cards.length;
 

@@ -6,7 +6,7 @@ import tseslint from "typescript-eslint";
 export default defineConfig([
   globalIgnores([
     ".agent-output/**",
-    "coverage/build/**",
+    "coverage/**",
     "dist/**",
     "playwright-report/**",
     "test-results/**",

@@ -1,5 +1,6 @@
-import { expect, test } from "@playwright/test";
+import { expect } from "@playwright/test";
 import css from "../content/css.json" with { type: "json" };
+import { test } from "./helpers/coverage";
 
 test("read a topic's questions, explanations, and code examples", async ({
   page,
@@ -37,6 +38,7 @@ test("read a topic's questions, explanations, and code examples", async ({
 
 test("switch between learning and quiz modes and revisit them through browser history", async ({
   page,
+  coverage,
 }) => {
   await page.goto("#/css/learn");
   const navigation = page.getByRole("navigation");
@@ -51,6 +53,7 @@ test("switch between learning and quiz modes and revisit them through browser hi
   await expect(quizLink).toHaveAttribute("aria-current", "page");
   await expect(page).toHaveTitle("CSS quiz | Flash Cards");
   await expect(progress).toBeVisible();
+  await coverage.checkpoint();
   await page.reload();
   await expect(progress).toBeVisible();
 
