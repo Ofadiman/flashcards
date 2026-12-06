@@ -1,6 +1,6 @@
 import { expect } from "@playwright/test";
-import css from "../content/css.json" with { type: "json" };
-import { test } from "./helpers/coverage";
+import css from "../../content/css.json" with { type: "json" };
+import { test } from "../helpers/coverage";
 
 test("read a topic's questions, explanations, and code examples", async ({
   page,

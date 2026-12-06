@@ -8,7 +8,7 @@ const WEB_SERVER_COMMAND =
   `pnpm run build && pnpm exec vite preview --host 127.0.0.1 --port ${PORT} --strictPort` as const;
 
 export default defineConfig({
-  testDir: "./e2e",
+  testDir: "./playwright/tests",
   outputDir: COVERAGE_OUTPUT_DIRECTORY,
   reporter: [
     [
