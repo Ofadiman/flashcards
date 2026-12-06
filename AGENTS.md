@@ -15,16 +15,17 @@
 
 Keep companion files next to the component and give them the same filename stem. `Component` stands for that stem in the patterns below. Create each file when its role applies.
 
-- `Component.tsx` defines and exports the component and contains its rendering and interaction wiring.
-- `Component.types.ts` defines props and other component-specific types whenever the component declares them.
-- `Component.constants.ts` is the default home for every component-owned named constant, even if it has one caller. Use `CONSTANT_CASE` for all exported variables.
-- `Component.utils.ts` holds every component-local pure data helper, including predicates and transformations.
-- `Component.context.tsx` defines the context, provider, and consumer hook when descendants need to share state scoped to the component tree.
-- `Component.hooks.ts` holds component-specific custom hooks, reducers, and state management logic extracted from the component.
-- `Component.i18n.ts` defines and exports every component-owned constant string that appears in the UI. It also defines component-specific translation keys and messages when the app's localization setup calls for them.
-- `Component.schema.ts` defines runtime validation for component inputs or form data. Infer types from the schema when it defines the same shape.
-- `Component.styles.ts` holds component styles when using CSS-in-JS.
-- `Component.module.css` holds component styles when using CSS modules.
-- `Component.stories.tsx` covers the meaningful states and interactions of each visual component when Storybook is configured.
-- `Component.fixtures.ts` holds stable sample data shared by two or more tests or stories.
-- `Component.test-utils.tsx` holds render helpers or queries shared across tests in a component-test suite.
+- `Component.tsx` contains the exported component definition, including its rendering and interaction wiring.
+- `Component.types.ts` contains declarations for props and other component-specific types.
+- `Component.constants.ts` contains component-owned named constants by default, including those with a single caller, and uses `CONSTANT_CASE` for every exported variable name.
+- `Component.utils.ts` contains every component-local pure data helper, including predicates and transformations.
+- `Component.context.tsx` contains the context, provider, and consumer hook when descendants need to share state scoped to the component tree.
+- `Component.hooks.ts` contains component-specific custom hooks, reducers, and state management logic extracted from the component.
+- `Component.i18n.ts` contains exported definitions for every component-owned constant string displayed in the UI, along with component-specific translation keys and messages when the app's localization setup calls for them.
+- `Component.schema.ts` contains runtime validation schemas for component inputs or form data, with TypeScript types inferred from those schemas when they describe the same shape.
+- `Component.styles.ts` contains component styles when using CSS-in-JS.
+- `Component.module.css` contains component styles when using CSS modules.
+- `Component.stories.tsx` contains stories for the meaningful states and interactions of each visual component when Storybook is configured.
+- `Component.fixtures.ts` contains stable sample data shared by two or more tests or stories.
+- `Component.test-utils.tsx` contains render helpers or queries shared across tests in a component-test suite.
+- `Component.test.tsx` contains unit tests for the component's user-visible behavior.
