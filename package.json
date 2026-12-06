@@ -7,15 +7,15 @@
     "build": "vite build",
     "content:check": "node scripts/content.ts --check",
     "content:generate": "node scripts/content.ts --write",
-    "format:check": "prettier . --check",
-    "format:fix": "prettier . --write",
-    "lint:check": "eslint",
-    "lint:fix": "eslint --fix",
+    "eslint:check": "eslint",
+    "eslint:fix": "eslint --fix",
+    "playwright": "playwright test",
+    "prettier:check": "prettier . --check",
+    "prettier:fix": "prettier . --write",
     "routes:generate": "tsr generate",
     "start:dev": "portless run --name flashcards.dev vite --host 127.0.0.1",
     "start:prod": "portless run --name flashcards.prod vite preview --host 127.0.0.1",
-    "test:e2e": "playwright test",
-    "types:check": "pnpm run routes:generate && pnpm run content:check && tsc --noEmit"
+    "typescript:check": "pnpm run routes:generate && pnpm run content:check && tsc --noEmit"
   },
   "dependencies": {
     "@fontsource-variable/roboto-mono": "^5.3.0",
