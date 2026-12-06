@@ -1,23 +1,11 @@
 import { createFileRoute } from "@tanstack/react-router";
-import { Answer, Question } from "../../components/flash-card";
-import { proseClassName } from "../../lib/prose";
-import { usePageTitle } from "../../lib/use-page-title";
+import { LearningPage } from "@/components/LearningPage/LearningPage";
 
 export const Route = createFileRoute("/$topic/learn")({
-  component: LearningPage,
+  component: LearningRoute,
 });
 
-function LearningPage() {
+function LearningRoute() {
   const { topic } = Route.useRouteContext();
-  usePageTitle(`Learn ${topic.title} | Flash Cards`);
-  return (
-    <article className={proseClassName}>
-      {topic.cards.map((card, index) => (
-        <section key={index}>
-          <Question card={card} />
-          <Answer card={card} />
-        </section>
-      ))}
-    </article>
-  );
+  return <LearningPage topic={topic} />;
 }

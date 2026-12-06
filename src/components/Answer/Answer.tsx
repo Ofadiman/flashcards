@@ -1,25 +1,8 @@
 import { highlightedCode } from "virtual:flashcards";
-import type { FlashCard, Inline } from "../generated/topic.d.ts";
+import { InlineContent } from "../InlineContent/InlineContent";
+import type { AnswerProps } from "./Answer.types";
 
-function InlineContent({ nodes }: { nodes: Inline[] }) {
-  return nodes.map((node, index) =>
-    node.type === "inlineCode" ? (
-      <code key={index}>{node.value}</code>
-    ) : (
-      node.value
-    ),
-  );
-}
-
-export function Question({ card }: { card: FlashCard }) {
-  return (
-    <h2>
-      <InlineContent nodes={card.question} />
-    </h2>
-  );
-}
-
-export function Answer({ card }: { card: FlashCard }) {
+export function Answer({ card }: AnswerProps) {
   return card.answer.map((block, index) => {
     if (block.type === "paragraph")
       return (

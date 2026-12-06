@@ -1,69 +1,36 @@
-import {
-  AnimatePresence,
-  MotionConfig,
-  motion,
-  type Variants,
-} from "motion/react";
+import { AnimatePresence, MotionConfig, motion } from "motion/react";
 import { Link } from "@tanstack/react-router";
-import { useRef, useState } from "react";
+import { useRef } from "react";
 import { useHotkeys } from "react-hotkeys-hook";
-import type { FlashCard } from "@/lib/topics";
-import { Answer, Question } from "./flash-card";
+import { Answer } from "@/components/Answer/Answer";
+import { Question } from "@/components/Question/Question";
 import { proseClassName } from "@/lib/prose";
-import { shuffle } from "@/lib/shuffle";
+import {
+  CARD_VARIANTS,
+  SWIPE_THRESHOLD,
+  SWIPE_VELOCITY_WEIGHT,
+} from "./Quiz.constants";
+import { useQuiz } from "./Quiz.hooks";
+import {
+  BACK_TO_LEARNING_LABEL,
+  formatQuizCompletion,
+  formatQuizProgress,
+  START_AGAIN_LABEL,
+} from "./Quiz.i18n";
+import type { QuizProps } from "./Quiz.types";
 
-type SwipeDirection = "left" | "right";
-
-const swipeThreshold = 120;
-const swipeVelocityWeight = 0.2;
-
-const cardVariants: Variants = {
-  enter: { opacity: 0, scale: 0.95 },
-  center: { opacity: 1, scale: 1 },
-  exit: (direction: SwipeDirection) => ({
-    opacity: 0,
-    x: direction === "left" ? -400 : 400,
-    transition: { duration: 0.2 },
-  }),
-};
-
-export function Quiz({
-  cards,
-  topicSlug,
-}: {
-  cards: FlashCard[];
-  topicSlug: string;
-}) {
-  const [queue, setQueue] = useState(() =>
-    shuffle(cards.map((_card, index) => index)),
-  );
-  const [isAnswerVisible, setIsAnswerVisible] = useState(false);
-  const [exitDirection, setExitDirection] = useState<SwipeDirection>("right");
-  const [step, setStep] = useState(0);
+export function Quiz({ cards, topicSlug }: QuizProps) {
+  const {
+    currentCard,
+    remainingCount,
+    isAnswerVisible,
+    exitDirection,
+    step,
+    toggleAnswer,
+    swipe,
+    restart,
+  } = useQuiz(cards);
   const wasDraggedRef = useRef(false);
-
-  const currentIndex = queue[0];
-  const currentCard =
-    currentIndex === undefined ? undefined : cards[currentIndex];
-
-  function toggleAnswer() {
-    setIsAnswerVisible((visible) => !visible);
-  }
-
-  function swipe(direction: SwipeDirection) {
-    setExitDirection(direction);
-    setQueue(([first, ...rest]) =>
-      direction === "left" && first !== undefined ? [...rest, first] : rest,
-    );
-    setIsAnswerVisible(false);
-    setStep((previous) => previous + 1);
-  }
-
-  function restart() {
-    setQueue(shuffle(cards.map((_card, index) => index)));
-    setIsAnswerVisible(false);
-    setStep((previous) => previous + 1);
-  }
 
   const hotkeyOptions = {
     enabled: currentCard !== undefined,
@@ -82,7 +49,7 @@ export function Quiz({
   return (
     <MotionConfig reducedMotion="user">
       <p className="text-sm text-zinc-500">
-        {queue.length} of {cards.length} cards left
+        {formatQuizProgress(remainingCount, cards.length)}
       </p>
       <div className="relative mt-4">
         <AnimatePresence mode="popLayout" custom={exitDirection}>
@@ -90,7 +57,7 @@ export function Quiz({
             <motion.div
               key={step}
               custom={exitDirection}
-              variants={cardVariants}
+              variants={CARD_VARIANTS}
               initial="enter"
               animate="center"
               exit="exit"
@@ -104,11 +71,11 @@ export function Quiz({
               }}
               onDragEnd={(_event, { offset, velocity }) => {
                 const projectedOffset =
-                  offset.x + velocity.x * swipeVelocityWeight;
+                  offset.x + velocity.x * SWIPE_VELOCITY_WEIGHT;
 
-                if (projectedOffset < -swipeThreshold) {
+                if (projectedOffset < -SWIPE_THRESHOLD) {
                   swipe("left");
-                } else if (projectedOffset > swipeThreshold) {
+                } else if (projectedOffset > SWIPE_THRESHOLD) {
                   swipe("right");
                 }
               }}
@@ -132,29 +99,26 @@ export function Quiz({
           ) : (
             <motion.div
               key="done"
-              variants={cardVariants}
+              variants={CARD_VARIANTS}
               initial="enter"
               animate="center"
               className="rounded-2xl border border-zinc-200 p-6 text-center dark:border-zinc-800"
             >
-              <p>
-                You went through all{" "}
-                {cards.length === 1 ? "1 card" : `${cards.length} cards`}.
-              </p>
+              <p>{formatQuizCompletion(cards.length)}</p>
               <div className="mt-6 flex flex-wrap justify-center gap-2 text-sm">
                 <button
                   type="button"
                   onClick={restart}
                   className="rounded-full bg-foreground px-4 py-2 text-background hover:opacity-80"
                 >
-                  Start again
+                  {START_AGAIN_LABEL}
                 </button>
                 <Link
                   to="/$topic/learn"
                   params={{ topic: topicSlug }}
                   className="rounded-full border border-zinc-300 px-4 py-2 hover:bg-zinc-100 dark:border-zinc-700 dark:hover:bg-zinc-900"
                 >
-                  Back to learning
+                  {BACK_TO_LEARNING_LABEL}
                 </Link>
               </div>
             </motion.div>

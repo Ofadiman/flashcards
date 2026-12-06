@@ -3,7 +3,7 @@ import { StrictMode } from "react";
 import { createRoot } from "react-dom/client";
 import { RouterProvider } from "@tanstack/react-router";
 import { router } from "./router";
-import { PwaUpdate } from "./components/pwa-update";
+import { PwaUpdate } from "./components/PwaUpdate/PwaUpdate";
 import "./styles.css";
 
 const root = document.getElementById("root");
