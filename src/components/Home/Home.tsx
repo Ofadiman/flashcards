@@ -1,10 +1,8 @@
 import { Link } from "@tanstack/react-router";
 import { topics } from "@/lib/topics";
-import { usePageTitle } from "@/lib/use-page-title";
 import { formatCardCount, LEARN_LABEL, QUIZ_LABEL, TITLE } from "./Home.i18n";
 
 export function Home() {
-  usePageTitle(TITLE);
   return (
     <main className="mx-auto w-full max-w-3xl px-6 py-16">
       <h1 className="text-3xl font-semibold">{TITLE}</h1>

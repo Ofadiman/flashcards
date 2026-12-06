@@ -79,11 +79,13 @@ test("navigation, refresh, browser history, and unknown routes work under the Pa
   await page.goto(base);
   await page.getByRole("link", { name: "Learn", exact: true }).first().click();
   await expect(page).toHaveURL(/#\/css\/learn$/);
+  await expect(page).toHaveTitle("Learn CSS | Flash Cards");
   await page
     .getByRole("navigation")
     .getByRole("link", { name: "Quiz" })
     .click();
   await expect(page.getByText("3 of 3 cards left")).toBeVisible();
+  await expect(page).toHaveTitle("CSS quiz | Flash Cards");
   await expect(
     page.getByRole("navigation").getByRole("link", { name: "Quiz" }),
   ).toHaveAttribute("aria-current", "page");
@@ -91,8 +93,10 @@ test("navigation, refresh, browser history, and unknown routes work under the Pa
   await expect(page.getByText("3 of 3 cards left")).toBeVisible();
   await page.goBack();
   await expect(page.locator("article section")).toHaveCount(3);
+  await expect(page).toHaveTitle("Learn CSS | Flash Cards");
   await page.goForward();
   await expect(page.getByText("3 of 3 cards left")).toBeVisible();
+  await expect(page).toHaveTitle("CSS quiz | Flash Cards");
   for (const route of [
     "/missing/learn",
     "/react/missing",
@@ -104,6 +108,7 @@ test("navigation, refresh, browser history, and unknown routes work under the Pa
       page.getByRole("heading", { name: "Page not found" }),
     ).toBeVisible();
     await expect(page).toHaveTitle("Page not found | Flash Cards");
+    await expect(page.locator("head > title")).toHaveCount(1);
     await page.getByRole("link", { name: "Back to topics" }).click();
     await expect(page).toHaveTitle("Flash Cards");
   }
