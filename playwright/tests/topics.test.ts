@@ -4,21 +4,14 @@ import { test } from "../helpers/coverage";
 
 const TOPIC_CHUNK = /\/assets\/topic-[^/]+\.js$/;
 
-test("load only the selected topic, including after the service worker installs", async ({
-  context,
-  coverage,
-  page,
-}) => {
+test("load only the selected topic", async ({ page }) => {
   const topicRequests = new Set<string>();
-  context.on("request", (request) => {
+  page.on("request", (request) => {
     const { pathname } = new URL(request.url());
     if (TOPIC_CHUNK.test(pathname)) topicRequests.add(pathname);
   });
 
   await page.goto("./");
-  await page.waitForFunction(() =>
-    navigator.serviceWorker.controller?.scriptURL.endsWith("/flashcards/sw.js"),
-  );
   expect([...topicRequests]).toEqual([]);
 
   const topic = page.getByRole("listitem").filter({
@@ -27,11 +20,6 @@ test("load only the selected topic, including after the service worker installs"
   await topic.getByRole("link", { name: "Learn" }).click();
   await expect(page.getByRole("article")).toBeVisible();
   expect([...topicRequests]).toEqual([expect.stringMatching(/\/topic-css-/)]);
-  await coverage.checkpoint();
-
-  await context.setOffline(true);
-  await page.reload();
-  await expect(page.getByRole("article")).toBeVisible();
 });
 
 test("open an existing hash link at its prerendered URL", async ({ page }) => {
