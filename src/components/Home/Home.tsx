@@ -1,8 +1,8 @@
 import { Link } from "@tanstack/react-router";
-import { topics } from "@/lib/topics";
 import { formatCardCount, LEARN_LABEL, QUIZ_LABEL, TITLE } from "./Home.i18n";
+import type { HomeProps } from "./Home.types";
 
-export function Home() {
+export function Home({ topics }: HomeProps) {
   return (
     <main className="mx-auto w-full max-w-3xl px-6 py-16">
       <h1 className="text-3xl font-semibold">{TITLE}</h1>
@@ -15,19 +15,19 @@ export function Home() {
             <div>
               <h2 className="text-lg font-medium">{topic.title}</h2>
               <p className="text-sm text-zinc-500">
-                {formatCardCount(topic.cards.length)}
+                {formatCardCount(topic.cardCount)}
               </p>
             </div>
             <div className="flex gap-2 text-sm">
               <Link
-                to="/$topic/learn"
+                to="/$topic/learn/"
                 params={{ topic: topic.slug }}
                 className="rounded-full border border-zinc-300 px-4 py-2 hover:bg-zinc-100 dark:border-zinc-700 dark:hover:bg-zinc-900"
               >
                 {LEARN_LABEL}
               </Link>
               <Link
-                to="/$topic/quiz"
+                to="/$topic/quiz/"
                 params={{ topic: topic.slug }}
                 className="rounded-full bg-foreground px-4 py-2 text-background hover:opacity-80"
               >

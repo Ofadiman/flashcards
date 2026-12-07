@@ -32,7 +32,7 @@ async function dragCard(page: Page, question: Locator, distance: number) {
 test("reveal an answer, revisit a skipped card, and finish and restart a quiz with the keyboard", async ({
   page,
 }) => {
-  await page.goto("#/css/quiz");
+  await page.goto("css/quiz/");
   const quiz = page.getByRole("main");
   const question = quiz.getByRole("heading", { level: 2 });
   const firstQuestion = await question.innerText();
@@ -83,7 +83,7 @@ test("reveal an answer, revisit a skipped card, and finish and restart a quiz wi
 test("dragging left skips a card and dragging right marks a card as finished", async ({
   page,
 }) => {
-  await page.goto("#/css/quiz");
+  await page.goto("css/quiz/");
   const quiz = page.getByRole("main");
   const question = quiz.getByRole("heading", { level: 2 });
   const firstQuestion = await question.innerText();

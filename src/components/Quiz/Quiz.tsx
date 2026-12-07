@@ -2,6 +2,7 @@ import { AnimatePresence, MotionConfig, motion } from "motion/react";
 import { Link } from "@tanstack/react-router";
 import { useRef } from "react";
 import { useHotkeys } from "react-hotkeys-hook";
+import { CardMarkdown } from "@/components/CardMarkdown/CardMarkdown";
 import { PROSE_CLASS_NAME } from "@/lib/prose";
 import {
   CARD_VARIANTS,
@@ -44,7 +45,6 @@ export function Quiz({ cards, topicSlug }: QuizProps) {
       event.target.closest("a, button") !== null,
   });
 
-  // The content plugin renders card Markdown with raw HTML disabled.
   return (
     <MotionConfig reducedMotion="user">
       <p className="text-sm text-zinc-500">
@@ -89,13 +89,11 @@ export function Quiz({ cards, topicSlug }: QuizProps) {
                 className={`${PROSE_CLASS_NAME} prose-h2:mt-0 [&_pre]:break-words [&_pre]:whitespace-pre-wrap`}
               >
                 {isAnswerVisible ? (
-                  <div
-                    dangerouslySetInnerHTML={{ __html: currentCard.answer }}
-                  />
+                  <CardMarkdown source={currentCard.answer} />
                 ) : (
-                  <h2
-                    dangerouslySetInnerHTML={{ __html: currentCard.question }}
-                  />
+                  <h2>
+                    <CardMarkdown inline source={currentCard.question} />
+                  </h2>
                 )}
               </div>
             </motion.div>
@@ -117,7 +115,7 @@ export function Quiz({ cards, topicSlug }: QuizProps) {
                   {START_AGAIN_LABEL}
                 </button>
                 <Link
-                  to="/$topic/learn"
+                  to="/$topic/learn/"
                   params={{ topic: topicSlug }}
                   className="rounded-full border border-zinc-300 px-4 py-2 hover:bg-zinc-100 dark:border-zinc-700 dark:hover:bg-zinc-900"
                 >

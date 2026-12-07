@@ -1,22 +1,48 @@
 import { fileURLToPath } from "node:url";
 import tailwindcss from "@tailwindcss/vite";
 import react from "@vitejs/plugin-react";
-import { tanstackRouter } from "@tanstack/router-plugin/vite";
+import { tanstackStart } from "@tanstack/react-start/plugin/vite";
 import { defineConfig } from "vite";
 import { VitePWA } from "vite-plugin-pwa";
-import { contentPlugin } from "./scripts/content-plugin.ts";
 
 const BASE_PATH = "/flashcards/" as const;
+const CLIENT_OUTPUT = "dist/client" as const;
+const CONTENT_DIRECTORY = fileURLToPath(new URL("./content/", import.meta.url));
+const TOPIC_CHUNK_PATTERN = "assets/topic-[name]-[hash].js" as const;
+const CHUNK_PATTERN = "assets/[name]-[hash].js" as const;
 
 export default defineConfig({
   base: BASE_PATH,
   build: { sourcemap: "hidden" },
+  environments: {
+    client: {
+      build: {
+        rolldownOptions: {
+          output: {
+            chunkFileNames: ({ facadeModuleId }) =>
+              facadeModuleId?.startsWith(CONTENT_DIRECTORY)
+                ? TOPIC_CHUNK_PATTERN
+                : CHUNK_PATTERN,
+          },
+        },
+      },
+    },
+  },
   plugins: [
-    tanstackRouter({ target: "react", autoCodeSplitting: true }),
-    contentPlugin(),
+    tanstackStart({
+      router: { basepath: BASE_PATH },
+      prerender: { enabled: true },
+      pages: [{ path: "/topics.json" }],
+      spa: {
+        enabled: true,
+        maskPath: "/404",
+        prerender: { outputPath: "/404" },
+      },
+    }),
     tailwindcss(),
     react(),
     VitePWA({
+      outDir: CLIENT_OUTPUT,
       registerType: "prompt",
       scope: BASE_PATH,
       manifest: {
@@ -54,11 +80,31 @@ export default defineConfig({
       },
       workbox: {
         globPatterns: [
-          "**/*.{js,css,html,woff2,webmanifest}",
+          "**/*.{js,css,woff2,webmanifest}",
+          "index.html",
+          "404.html",
+          "topics.json",
           "icons/*.{png,svg}",
           "favicon.ico",
         ],
-        navigateFallback: `${BASE_PATH}index.html`,
+        globIgnores: ["assets/topic-*.js"],
+        navigateFallback: null,
+        runtimeCaching: [
+          {
+            urlPattern: new RegExp(`${BASE_PATH}assets/topic-[^/]+\\.js$`),
+            handler: "CacheFirst",
+            options: { cacheName: "flashcards-topics" },
+          },
+          {
+            urlPattern: ({ request, sameOrigin }) =>
+              sameOrigin && request.mode === "navigate",
+            handler: "NetworkFirst",
+            options: {
+              cacheName: "flashcards-pages",
+              precacheFallback: { fallbackURL: `${BASE_PATH}404.html` },
+            },
+          },
+        ],
         cleanupOutdatedCaches: true,
         clientsClaim: true,
         skipWaiting: false,

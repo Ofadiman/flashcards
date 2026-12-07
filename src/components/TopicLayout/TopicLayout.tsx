@@ -13,7 +13,7 @@ export function TopicLayout({ topic }: TopicLayoutProps) {
           </Link>
           <nav className="flex gap-2 text-sm">
             <Link
-              to="/$topic/learn"
+              to="/$topic/learn/"
               params={{ topic: topic.slug }}
               className={NAV_CLASS_NAME}
               activeProps={{ "aria-current": "page" }}
@@ -21,7 +21,7 @@ export function TopicLayout({ topic }: TopicLayoutProps) {
               {LEARN_LABEL}
             </Link>
             <Link
-              to="/$topic/quiz"
+              to="/$topic/quiz/"
               params={{ topic: topic.slug }}
               className={NAV_CLASS_NAME}
               activeProps={{ "aria-current": "page" }}

@@ -1,4 +1,5 @@
 import { createFileRoute } from "@tanstack/react-router";
+import { CardMarkdown } from "@/components/CardMarkdown/CardMarkdown";
 import { PROSE_CLASS_NAME } from "@/lib/prose";
 
 export const Route = createFileRoute("/$topic/learn")({
@@ -10,13 +11,14 @@ export const Route = createFileRoute("/$topic/learn")({
 
 function LearningRoute() {
   const { topic } = Route.useRouteContext();
-  // The content plugin renders card Markdown with raw HTML disabled.
   return (
     <article className={PROSE_CLASS_NAME}>
       {topic.cards.map(({ question, answer }, index) => (
         <section key={index}>
-          <h2 dangerouslySetInnerHTML={{ __html: question }} />
-          <div dangerouslySetInnerHTML={{ __html: answer }} />
+          <h2>
+            <CardMarkdown inline source={question} />
+          </h2>
+          <CardMarkdown source={answer} />
         </section>
       ))}
     </article>

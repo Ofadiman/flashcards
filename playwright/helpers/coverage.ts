@@ -5,7 +5,7 @@ import { test as base, type Page } from "@playwright/test";
 import { addCoverageReport, type V8CoverageEntry } from "monocart-reporter";
 
 const ASSET_DIRECTORY = fileURLToPath(
-  new URL("../../dist/assets/", import.meta.url),
+  new URL("../../dist/client/assets/", import.meta.url),
 );
 const SOURCE_MAP_SUFFIX = ".js.map" as const;
 const ROUTE_CHUNK_QUERY = /\?tsr-(split|shared)=.*/;

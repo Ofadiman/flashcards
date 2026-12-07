@@ -16,3 +16,6 @@ export const TOPIC_SCHEMA = z.strictObject({
 
 export type Topic = z.infer<typeof TOPIC_SCHEMA>;
 export type FlashCard = z.infer<typeof FLASH_CARD_SCHEMA>;
+export type TopicSummary = Pick<Topic, "slug" | "title"> & {
+  cardCount: number;
+};

@@ -2,7 +2,6 @@ import { defineConfig, devices } from "@playwright/test";
 import type { MonocartReporterOptions } from "monocart-reporter";
 
 const COVERAGE_OUTPUT_DIRECTORY = "coverage/e2e" as const;
-const APP_ENTRY_POINT = "src/main.tsx" as const;
 const PORT = 4318 as const;
 const BASE_URL = `http://127.0.0.1:${PORT}/flashcards/` as const;
 const WEB_SERVER_COMMAND =
@@ -23,9 +22,7 @@ export default defineConfig({
           reports: ["v8", "lcovonly", "json", "console-summary"],
           clean: false,
           sourceFilter: (source) =>
-            source.startsWith("src/") &&
-            source !== "src/routeTree.gen.ts" &&
-            source !== APP_ENTRY_POINT,
+            source.startsWith("src/") && source !== "src/routeTree.gen.ts",
         },
       } satisfies MonocartReporterOptions,
     ],
